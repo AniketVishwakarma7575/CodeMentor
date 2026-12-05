@@ -44,6 +44,22 @@ const PUBLIC_PATHS = ["/login", "/register", "/forgot-password", "/reset-passwor
 const PUBLIC_EVEN_WHEN_SIGNED_IN = ["/reset-password"];
 
 export function middleware(request: NextRequest) {
+  // The packaged desktop demo is intentionally offline and uses fixture data.
+  // This build-only flag is set by my-app-desktop/scripts/build-app.js; normal
+  // web builds continue to require a backend session.
+  if (process.env.NEXT_PUBLIC_DESKTOP_DEMO === "true") {
+    return NextResponse.next();
+  }
+
+  // Local UI development only. Keep this opt-in and refuse it in production;
+  // API authorization remains in force regardless of this page-level bypass.
+  if (
+    process.env.NODE_ENV !== "production" &&
+    process.env.CODEMENTOR_DEV_AUTH_BYPASS === "true"
+  ) {
+    return NextResponse.next();
+  }
+
   const { pathname, search } = request.nextUrl;
 
   // ⚠️ The ACCESS cookie expires every 15 minutes while the session is still

@@ -41,6 +41,15 @@ export function TopBar({
     <header className="flex h-11 shrink-0 items-center gap-2 border-b border-subtle bg-surface px-3">
       {USE_FIXTURES ? <FixtureBranchSwitcher /> : <ProjectSwitcher />}
 
+      {process.env.NEXT_PUBLIC_DESKTOP_DEMO === "true" ? (
+        <span
+          title="Desktop demo mode: this app uses sample data and does not require an account."
+          className="rounded border border-subtle bg-canvas px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-fg-muted"
+        >
+          DEMO
+        </span>
+      ) : null}
+
       <div className="hidden md:block h-4 w-px bg-[var(--border-subtle)]" aria-hidden />
 
       {/* Search is a real input, not a fake button that opens the palette.

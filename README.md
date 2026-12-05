@@ -309,6 +309,28 @@ src/
 
 ---
 
+## Desktop app (Windows)
+
+The Electron desktop app is currently a **demo build**. It opens directly to
+the review workspace, skips sign-in, and uses the sample data in `src/data/`.
+It does not require a user ID or password, connect to the backend, or analyse
+the files on your PC.
+
+To install a built app, run
+`my-app-desktop/release/CodeMentor Setup 1.0.0.exe` and follow the installer.
+The setup wizard can create desktop and Start menu shortcuts. Launch
+**CodeMentor** from either shortcut. If an older build is installed, uninstall
+it before installing the updated one. The installer is not code-signed, so
+Windows may show an unknown-publisher warning.
+
+To build the Windows installer from source, install Node.js, then run
+`npm install` from the repository root and `npm install` from `my-app-desktop`.
+From `my-app-desktop`, run `npm run dist`. The installer is written to
+`my-app-desktop/release/`. See the [desktop guide](my-app-desktop/README.md)
+for detailed instructions and troubleshooting.
+
+---
+
 ## Wiring a real backend
 
 Three seams, each isolated to one file:
